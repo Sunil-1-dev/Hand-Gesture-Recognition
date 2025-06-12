@@ -12,7 +12,7 @@ from PyQt5.QtCore import pyqtSignal
 
 GESTURE_CONTROL_SCRIPT = "main.py" 
 
-MODEL_PATH = "/Users/subhasadhikari/Desktop/phol/vosk-model-small-en-us-0.15"
+MODEL_PATH = "/Users/sunil/Desktop/phol/vosk-model-small-en-us-0.15"
 if not os.path.exists(MODEL_PATH):
     print("Downloading Vosk model...")
     os.system(f"wget https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip")

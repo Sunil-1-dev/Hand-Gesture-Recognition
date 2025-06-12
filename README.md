@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project, developed by **Subhas Adhikari and his teammates**, implements a gesture control system using **PyQt5**, **OpenCV**, **MediaPipe**, and **PyInstaller**. It allows users to control mouse actions, scroll, take screenshots, and even shut down their system using hand gestures detected via a webcam.
+This project, developed by **Sunil Khadka and his teammates**, implements a gesture control system using **PyQt5**, **OpenCV**, **MediaPipe**, and **PyInstaller**. It allows users to control mouse actions, scroll, take screenshots, and even shut down their system using hand gestures detected via a webcam.
 
 ## Features
 
