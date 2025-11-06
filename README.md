@@ -100,6 +100,6 @@ This will generate an executable file inside the `dist` folder.
 
 ## License
 
-This project is licensed under Subhas Adhikari and his teammate . It is not open-source and cannot be modified or distributed without permission.
+This project is licensed under Sunil Khadka and his teammate . It is not open-source and cannot be modified or distributed without permission.
 
 
