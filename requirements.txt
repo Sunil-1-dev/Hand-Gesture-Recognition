@@ -1,0 +1,8 @@
+numpy
+opencv-python
+mediapipe
+PyAutoGUI
+pynput
+vosk
+sounddevice
+PyQt5
