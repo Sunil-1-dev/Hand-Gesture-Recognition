@@ -91,3 +91,6 @@ desktop.ini
 # LOCAL CONFIGURATION
 # =====================================
 config.local.json
+
+# Generated screenshots
+screenshot/*
