@@ -1,3 +1,4 @@
+import os
 import cv2
 import mediapipe as mp
 import pyautogui
@@ -20,6 +21,10 @@ CAMERA_HEIGHT = 480
 GESTURE_COOLDOWN = 0.4
 
 pyautogui.FAILSAFE = True
+
+# Screenshot folder (inside the project directory)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SCREENSHOT_DIR = os.path.join(BASE_DIR, "screenshot")
 
 
 # --------------------------------------------------
@@ -57,9 +62,7 @@ class GestureControl:
 
         self.is_dragging = False
         self.last_gesture_time = 0
-
         self.last_gesture = None
-
         self.running = True
 
         if not self.cap.isOpened():
@@ -151,18 +154,26 @@ class GestureControl:
                 self.last_gesture_time = current_time
                 self.last_gesture = "Double Click"
 
-        # Shutdown shortcut
-        elif self.shutdown(landmark_list, thumb_index_dist):
+        # Screenshot
+        elif self.screenshot(landmark_list, thumb_index_dist):
 
             if current_time - self.last_gesture_time > 2:
 
-                print("Shutdown gesture detected.")
+                # Create screenshot folder if it doesn't exist
+                os.makedirs(SCREENSHOT_DIR, exist_ok=True)
 
-                # Windows shutdown dialog
-                pyautogui.hotkey("alt", "f4")
+                # Generate screenshot filename
+                filename = f"screenshot_{int(time.time())}.png"
+
+                screenshot_path = os.path.join(SCREENSHOT_DIR, filename)
+
+                # Capture and save screenshot
+                pyautogui.screenshot().save(screenshot_path)
+
+                print(f"Screenshot saved: {screenshot_path}")
 
                 self.last_gesture_time = current_time
-                self.last_gesture = "Shutdown Shortcut"
+                self.last_gesture = "Screenshot"
 
         # Scroll down
         elif self.scroll_down(landmark_list, thumb_index_dist):
@@ -319,10 +330,10 @@ class GestureControl:
         )
 
     # --------------------------------------------------
-    # SHUTDOWN GESTURE
+    # SCREENSHOT GESTURE
     # --------------------------------------------------
 
-    def shutdown(self, landmark_list, thumb_index_dist):
+    def screenshot(self, landmark_list, thumb_index_dist):
 
         return (
             util.get_angle(landmark_list[5], landmark_list[6], landmark_list[8]) < 50
@@ -356,13 +367,10 @@ class GestureControl:
     def scroll_up(self, landmark_list):
 
         thumb_up = landmark_list[4][1] < landmark_list[3][1]
-
         pinky_up = landmark_list[20][1] < landmark_list[19][1]
 
         index_down = landmark_list[8][1] > landmark_list[7][1]
-
         middle_down = landmark_list[12][1] > landmark_list[11][1]
-
         ring_down = landmark_list[16][1] > landmark_list[15][1]
 
         return thumb_up and pinky_up and index_down and middle_down and ring_down
