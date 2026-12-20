@@ -1,105 +1,233 @@
-# Gesture Control System
+# Hand Gesture Recognition & Voice-Controlled System
 
-## Overview
+## Major Academic Project
 
-This project, developed by **Sunil Khadka and his teammates**, implements a gesture control system using **PyQt5**, **OpenCV**, **MediaPipe**, and **PyInstaller**. It allows users to control mouse actions, scroll, take screenshots, and even shut down their system using hand gestures detected via a webcam.
+**Developed by:** Sunil Khadka and Team
 
-## Features
+## 📌 Project Overview
 
-- Mouse Movement: Move the cursor using your index finger.
-- Left Click: Perform a left-click gesture.
-- Right Click: Perform a right-click gesture.
-- Double Click: Perform a double-click gesture.
-- Scrolling: Scroll up and down using gestures.
-- Drag & Drop: Drag objects by holding a specific hand position.
-- Shutdown Gesture: Trigger system shutdown using a predefined gesture.
-- Voice Activation: Start the application using voice commands.
-- Screenshot Capture: Take a screenshot using a gesture.
+The **Hand Gesture Recognition & Voice-Controlled System** is a Python-based desktop application designed to control computer operations using hand gestures and voice commands.
 
-## Installation
+The system uses computer vision and machine learning techniques to recognize hand movements through a webcam. It translates those gestures into mouse and keyboard actions, providing a touch-free way to interact with a computer.
 
- # Prerequisites
+The application also integrates offline voice recognition, allowing users to activate gesture control and exit the application through spoken commands.
 
-Ensure you have Python 3 installed and set up in a virtual environment (recommended).
+As part of this project, we are also working on packaging the application into a **standalone Windows executable (.exe)**, making it easier to distribute and run on other compatible Windows computers without requiring a separate Python installation.
 
-## Required Libraries
+## ✨ Key Features
 
-Install dependencies using pip:
+- **Hand Gesture Recognition:** Detects and tracks hand movements using MediaPipe.
+- **Virtual Mouse Control:** Moves the mouse pointer using hand movements.
+- **Left Click:** Performs a left mouse click using a predefined hand gesture.
+- **Right Click:** Performs a right mouse click using a predefined hand gesture.
+- **Double Click:** Executes a double-click action through a recognized gesture.
+- **Drag and Drop:** Supports dragging and dropping through hand gestures.
+- **Scrolling:** Scrolls up and down using predefined gestures.
+- **Keyboard Shortcut:** Supports keyboard actions such as Alt + F4 through a gesture.
+- **Voice Assistant:** Recognizes offline voice commands using Vosk.
+- **Desktop GUI:** Provides a graphical interface built with PyQt5.
+- **Standalone Executable:** Planned Windows `.exe` packaging for easier distribution to other computers.
 
-pip install opencv-python mediapipe pyautogui numpy PyQt5 pynput sounddevice vosk
+## 🛠️ Technologies Used
 
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| OpenCV | Webcam access and image processing |
+| MediaPipe | Hand detection and landmark tracking |
+| PyAutoGUI | Mouse and keyboard automation |
+| Pynput | Input control |
+| PyQt5 | Desktop graphical interface |
+| Vosk | Offline speech recognition |
+| SoundDevice | Microphone audio input |
+| NumPy | Numerical operations |
+| PyInstaller | Packaging the application into an executable |
 
-## Setting Up the Vosk Model for Voice Control
+## 📂 Project Architecture
 
-Download and extract the Vosk model if not already installed:
+The project is organized into separate modules to make development and maintenance easier.
 
+| File / Folder | Description |
+|---|---|
+| `main.py` | Main application and PyQt5 interface |
+| `gesture_controller.py` | Hand tracking and gesture-based computer control |
+| `gesture_utils.py` | Helper functions for gesture calculations |
+| `voice_assistant.py` | Offline voice recognition and command handling |
+| `vosk-model-small-en-us-0.15/` | Offline speech recognition model |
+| `requirements.txt` | Python dependencies |
 
-wget https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
-unzip vosk-model-small-en-us-0.15.zip
+## ⚙️ Installation and Setup
 
+### 1. Install Python
 
-Update the `MODEL_PATH` in `voiceAssistant.py` accordingly.
+Install **Python 3.11 (64-bit)** on your computer.
 
-Usage
+Download: https://www.python.org/downloads/
 
-# Running the Application
+### 2. Clone the Repository
 
-To start the gesture control system, run:
-python newui.py
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-The application will wait for the voice command **'open'** to start the camera.
+Navigate into the project directory:
 
-Gesture Controls
+```bash
+cd Hand-Gesture-Recognition
+```
 
-| Gesture                     | Action                          |
-| --------------------------- | ------------------------------- |
-| Open Hand                   | Move the mouse                  |
-| Thumb + Index Finger Close  | Left Click                      |
-| Thumb + Middle Finger Close | Right Click                     |
-| All Fingers Close           | Shutdown System (Cmd+Space+F12) |
-| Index Finger Up             | Scroll Up                       |
-| Pinky Finger Up             | Scroll Down                     |
-| Two-Finger Tap              | Double Click                    |             |
+### 3. Create a Virtual Environment
 
-### Voice Commands
+```bash
+py -3.11 -m venv .venv
+```
 
-| Command | Action               |
-| ------- | -------------------- |
-| open    | Start the camera     |
-| stop    | Exit the application |
+Activate it on Windows:
 
-## File Structure
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-project_directory/
-│── main.py               # Gesture control logic
-│── newui.py              # PyQt5 GUI for camera feed
-│── util.py               # Helper functions for calculations
-│── voiceAssistant.py     # Voice activation module
-│── requirements.txt      # List of dependencies
+### 4. Install Dependencies
 
-## Creating an Executable
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
 
-To package the application into an executable file using PyInstaller, run:
+## 🎙️ Voice Recognition Model Setup
 
-pyinstaller --onefile --windowed newui.py
+This project uses the Vosk offline speech recognition engine.
 
-This will generate an executable file inside the `dist` folder.
+1. Download the English Vosk model:
 
-## Troubleshooting
+   https://alphacephei.com/vosk/models
 
-- Ensure your webcam is accessible and functioning properly.
-- If voice commands don't work, check your microphone permissions and ensure the correct audio device is selected.
-- If gestures are not detected, adjust the **min\_detection\_confidence** parameter in `ma.py`.
-- If screenshots are not saving, check the file path and ensure the `screenshots/` folder exists.
+2. Download `vosk-model-small-en-us-0.15`.
 
-## Future Enhancements
+3. Extract the model into the main project directory.
 
-- Adding more gesture-based controls.
-- Improving voice recognition for better accuracy.
-- Enhancing UI for better user interaction.
+4. Ensure the folder structure looks like this:
 
-## License
+```text
+Hand-Gesture-Recognition/
+│
+├── main.py
+├── gesture_controller.py
+├── gesture_utils.py
+├── voice_assistant.py
+├── requirements.txt
+│
+└── vosk-model-small-en-us-0.15/
+    ├── am/
+    ├── conf/
+    ├── graph/
+    └── ivector/
+```
 
-This project is licensed under Sunil Khadka and his teammate . It is not open-source and cannot be modified or distributed without permission.
+## ▶️ Running the Application
 
+After installing the dependencies and setting up the Vosk model, run:
 
+```bash
+python main.py
+```
+
+Make sure your webcam and microphone are connected and accessible.
+
+## 🖐️ Gesture Controls
+
+The application recognizes predefined hand gestures to perform computer operations.
+
+| Gesture / Action | Function |
+|---|---|
+| Open hand | Mouse movement |
+| Index finger gesture | Left click |
+| Middle finger gesture | Right click |
+| Specific multi-finger gesture | Double click |
+| Drag gesture | Drag and drop |
+| Scroll gestures | Scroll up and down |
+| Configured shortcut gesture | Execute Alt + F4 |
+
+*Note: Gesture recognition depends on the conditions implemented in `gesture_controller.py`. Refer to the source code for the exact gesture definitions.*
+
+## 🗣️ Voice Commands
+
+The voice assistant uses offline speech recognition.
+
+| Voice Command | Action |
+|---|---|
+| `Open` | Starts gesture control |
+| `Stop` | Exits the application |
+
+## 💻 Standalone Windows Executable (.exe)
+
+One of the major goals of this project is to distribute the application as a **standalone Windows executable** using PyInstaller.
+
+This will allow users to run the application on other compatible Windows computers without manually installing Python or configuring individual project dependencies.
+
+### Planned Packaging Process
+
+We will use PyInstaller to package the application:
+
+```bash
+python -m pip install pyinstaller
+```
+
+The initial executable build will be tested using:
+
+```bash
+pyinstaller --onedir --windowed main.py
+```
+
+The generated application will be available inside the `dist` directory.
+
+### Distribution Plan
+
+The final distributable package will contain:
+
+- Windows executable (`.exe`).
+- Required application resources.
+- Vosk speech recognition model.
+- Necessary configuration files and supporting dependencies.
+
+The packaged application will be tested on a separate Windows computer before distribution.
+
+### Running on Another Computer
+
+Once the final package is ready:
+
+1. Download the application package.
+2. Extract the downloaded files.
+3. Open the application folder.
+4. Run the `.exe` file.
+
+**Important:** The Vosk model and other external resources must be included in the final package or provided alongside the executable. The packaging process will be configured to locate these resources correctly.
+
+The application requires a compatible Windows computer, webcam, microphone, and the necessary device permissions. We will verify compatibility through testing on other computers rather than assuming it will run on every system.
+
+## 🔮 Future Enhancements
+
+- Improve gesture recognition accuracy.
+- Add support for more customizable hand gestures.
+- Introduce additional voice commands.
+- Improve voice recognition performance in noisy environments.
+- Add user-defined gesture configurations.
+- Enhance the graphical interface.
+- Improve executable packaging and cross-computer compatibility.
+- Explore additional accessibility features.
+
+## 🎯 Project Significance
+
+This project demonstrates how computer vision, hand tracking, speech recognition, and desktop automation can work together to create a touch-free computer interaction system.
+
+It also provides practical experience with Python application development, modular programming, real-time image processing, and software distribution.
+
+## 📜 License
+
+This project is developed for academic and educational purposes.
+
+---
+
+**Developed by Sunil Khadka and Team**  
+*Hand Gesture Recognition & Voice-Controlled System — Major Academic Project*
